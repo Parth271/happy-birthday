@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Yesha 🌻</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sun: #f5c842;
+        --sun-dark: #e8a800;
+        --sun-light: #fff3c4;
+        --petal: #ff8c42;
+        --coffee: #4a2c0a;
+        --cream: #fdf8ee;
+        --warm-white: #fffdf5;
+        --green: #3d6b41;
+        --text: #2c1a0e;
+        --soft: #8b6347;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--warm-white);
+        color: var(--text);
+        font-family: "Lato", sans-serif;
+        font-weight: 300;
+        overflow-x: hidden;
+      }
+
+      /* ─── LOADING SCREEN ─── */
+      #loader {
+        position: fixed;
+        inset: 0;
+        background: var(--coffee);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition:
+          opacity 0.8s ease,
+          visibility 0.8s ease;
+      }
+      #loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loader-flower {
+        font-size: 5rem;
+        animation:
+          bloom 1.2s ease-out forwards,
+          spin-slow 3s linear infinite;
+      }
+      @keyframes bloom {
+        0% {
+          transform: scale(0) rotate(-180deg);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+          opacity: 1;
+        }
+      }
+      @keyframes spin-slow {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .loader-text {
+        color: var(--sun);
+        font-family: "Dancing Script", cursive;
+        font-size: 1.6rem;
+        margin-top: 1.5rem;
+        opacity: 0;
+        animation: fadeUp 0.8s ease 0.6s forwards;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ─── HERO ─── */
+      #hero {
+        min-height: 100vh;
+        background: linear-gradient(
+          160deg,
+          var(--coffee) 0%,
+          #2a1505 60%,
+          #1a0d02 100%
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        padding: 2rem;
+      }
+
+      .petals-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .petal-float {
+        position: absolute;
+        font-size: 2rem;
+        opacity: 0.08;
+        animation: floatPetal linear infinite;
+      }
+      @keyframes floatPetal {
+        0% {
+          transform: translateY(110vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.08;
+        }
+        90% {
+          opacity: 0.08;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .hero-content {
+        text-align: center;
+        z-index: 2;
+        opacity: 0;
+        animation: fadeUp 1s ease 1.5s forwards;
+      }
+      .hero-sunflower {
+        font-size: 4.5rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+      .hero-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3rem, 10vw, 6rem);
+        font-weight: 300;
+        color: var(--sun);
+        letter-spacing: 0.02em;
+        line-height: 1;
+      }
+      .hero-subtitle {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1.2rem, 4vw, 1.8rem);
+        color: rgba(255, 243, 196, 0.8);
+        margin-top: 0.75rem;
+      }
+      .hero-desc {
+        margin-top: 2rem;
+        color: rgba(255, 243, 196, 0.55);
+        font-size: 0.9rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+      .scroll-arrow {
+        margin-top: 3.5rem;
+        color: var(--sun);
+        font-size: 1.5rem;
+        animation: bounce 2s ease-in-out infinite;
+        cursor: pointer;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(10px);
+        }
+      }
+
+      /* ─── NAV ─── */
+      nav {
+        position: sticky;
+        top: 0;
+        background: rgba(253, 248, 238, 0.95);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(245, 200, 66, 0.3);
+        z-index: 100;
+        padding: 0 1rem;
+      }
+      .nav-inner {
+        max-width: 900px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+        gap: 0.5rem;
+      }
+      .nav-logo {
+        font-family: "Dancing Script", cursive;
+        font-size: 1.3rem;
+        color: var(--coffee);
+        white-space: nowrap;
+      }
+      .nav-links {
+        display: flex;
+        gap: 0.25rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .nav-links a {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--soft);
+        text-decoration: none;
+        padding: 0.4rem 0.6rem;
+        border-radius: 20px;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .nav-links a:hover {
+        background: var(--sun);
+        color: var(--coffee);
+      }
+
+      /* ─── SECTIONS ─── */
+      section {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 5rem 1.5rem;
+      }
+
+      .section-tag {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--sun-dark);
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+      }
+      .section-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 6vw, 3.2rem);
+        font-weight: 300;
+        color: var(--coffee);
+        line-height: 1.1;
+        margin-bottom: 2.5rem;
+      }
+      .section-divider {
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--sun), var(--petal));
+        margin-bottom: 2.5rem;
+      }
+
+      /* ─── PHOTOS & VIDEOS ─── */
+      #photos {
+        background: var(--cream);
+        border-radius: 2rem;
+        margin-top: 2rem;
+      }
+
+      .media-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+      .media-card {
+        border-radius: 1rem;
+        overflow: hidden;
+        background: #e8ddc8;
+        aspect-ratio: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        position: relative;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        border: 2px solid rgba(245, 200, 66, 0.2);
+      }
+      .media-card:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(74, 44, 10, 0.15);
+      }
+      .media-card .placeholder-icon {
+        font-size: 2.5rem;
+      }
+      .media-card .placeholder-label {
+        font-family: "Dancing Script", cursive;
+        font-size: 0.9rem;
+        color: var(--soft);
+        margin-top: 0.5rem;
+        text-align: center;
+        padding: 0 1rem;
+      }
+      .media-card .upload-hint {
+        font-size: 0.65rem;
+        color: rgba(139, 99, 71, 0.5);
+        margin-top: 0.3rem;
+        text-align: center;
+        padding: 0 0.5rem;
+      }
+      .card-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(74, 44, 10, 0.75));
+        color: #fff3c4;
+        font-family: "Dancing Script", cursive;
+        font-size: 0.95rem;
+        padding: 1.5rem 0.75rem 0.65rem;
+        pointer-events: none;
+      }
+
+      /* ─── LIGHTBOX ─── */
+      #lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(26, 13, 2, 0.95);
+        z-index: 600;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        cursor: zoom-out;
+      }
+      #lightbox.open {
+        display: flex;
+      }
+      #lightbox img {
+        max-width: 92vw;
+        max-height: 88vh;
+        object-fit: contain;
+        border-radius: 1rem;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      }
+      #lightbox-close {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.5rem;
+        background: rgba(245, 200, 66, 0.15);
+        border: 1px solid rgba(245, 200, 66, 0.3);
+        color: var(--sun);
+        font-size: 1.4rem;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+      #lightbox-close:hover {
+        background: rgba(245, 200, 66, 0.3);
+      }
+
+      .media-card .overlay-play {
+        position: absolute;
+        inset: 0;
+        background: rgba(74, 44, 10, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-size: 2.5rem;
+        border-radius: 1rem;
+      }
+      .media-card:hover .overlay-play {
+        opacity: 1;
+      }
+
+      .photos-note {
+        margin-top: 1.5rem;
+        background: rgba(245, 200, 66, 0.12);
+        border-left: 3px solid var(--sun);
+        border-radius: 0.5rem;
+        padding: 1rem 1.25rem;
+        font-size: 0.85rem;
+        color: var(--soft);
+        font-style: italic;
+      }
+
+      /* ─── POEMS ─── */
+      #poems {
+        background: var(--warm-white);
+      }
+
+      .poem-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+      .poem-card {
+        background: linear-gradient(135deg, var(--cream), #fff9e6);
+        border: 1px solid rgba(245, 200, 66, 0.25);
+        border-radius: 1.5rem;
+        padding: 2rem 1.75rem;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .poem-card::before {
+        content: attr(data-lang);
+        position: absolute;
+        top: 1rem;
+        right: 1.25rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--sun-dark);
+        opacity: 0.6;
+      }
+      .poem-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(74, 44, 10, 0.1);
+      }
+      .poem-card .poem-emoji {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+      .poem-card .poem-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--coffee);
+        margin-bottom: 1rem;
+      }
+      .poem-card .poem-body {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1rem;
+        font-style: italic;
+        line-height: 1.9;
+        color: var(--text);
+        white-space: pre-line;
+      }
+      .poem-card .poem-sign {
+        margin-top: 1.2rem;
+        font-family: "Dancing Script", cursive;
+        font-size: 1rem;
+        color: var(--soft);
+        text-align: right;
+      }
+
+      /* ─── VOICE NOTES ─── */
+      #voice {
+        background: var(--cream);
+        border-radius: 2rem;
+      }
+
+      .voice-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .voice-card {
+        background: white;
+        border-radius: 1.25rem;
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        border: 1px solid rgba(245, 200, 66, 0.2);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .voice-card:hover {
+        transform: translateX(6px);
+        box-shadow: 0 8px 25px rgba(74, 44, 10, 0.08);
+      }
+      .voice-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--sun), var(--petal));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+      .voice-info {
+        flex: 1;
+      }
+      .voice-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--coffee);
+      }
+      .voice-mood {
+        font-size: 0.75rem;
+        color: var(--soft);
+        margin-top: 0.2rem;
+        letter-spacing: 0.05em;
+      }
+      .voice-placeholder {
+        font-size: 0.7rem;
+        color: rgba(139, 99, 71, 0.45);
+        font-style: italic;
+      }
+      .voice-wave {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+      .wave-bar {
+        width: 3px;
+        background: var(--sun);
+        border-radius: 2px;
+        animation: wave 1.2s ease-in-out infinite;
+      }
+      @keyframes wave {
+        0%,
+        100% {
+          transform: scaleY(1);
+          opacity: 0.4;
+        }
+        50% {
+          transform: scaleY(2.5);
+          opacity: 1;
+        }
+      }
+
+      /* ─── PLAYLIST ─── */
+      #playlist {
+        background: var(--warm-white);
+      }
+
+      .playlist-intro {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        color: var(--soft);
+        margin-bottom: 2rem;
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+      .song-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+      }
+      .song-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 1.2rem;
+        border-radius: 1rem;
+        background: var(--cream);
+        border: 1px solid rgba(245, 200, 66, 0.15);
+        transition: all 0.2s;
+        cursor: default;
+      }
+      .song-item:hover {
+        background: rgba(245, 200, 66, 0.12);
+        transform: translateX(4px);
+      }
+      .song-num {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.1rem;
+        color: var(--sun-dark);
+        width: 24px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+      .song-emoji {
+        font-size: 1.3rem;
+        flex-shrink: 0;
+      }
+      .song-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .song-name {
+        font-weight: 400;
+        font-size: 0.95rem;
+        color: var(--coffee);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .song-artist {
+        font-size: 0.75rem;
+        color: var(--soft);
+        margin-top: 0.15rem;
+      }
+      .song-why {
+        font-size: 0.7rem;
+        font-style: italic;
+        color: rgba(139, 99, 71, 0.6);
+        text-align: right;
+        max-width: 140px;
+        line-height: 1.3;
+      }
+
+      .spotify-embed {
+        border-radius: 1.25rem;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(74, 44, 10, 0.12);
+      }
+
+      /* ─── LETTER ─── */
+      #letter {
+        background: linear-gradient(160deg, #2a1505, #1a0d02);
+        border-radius: 2rem;
+        padding: 4rem 2rem !important;
+        max-width: 900px;
+        margin: 2rem auto;
+      }
+      #letter .section-tag {
+        color: rgba(245, 200, 66, 0.6);
+      }
+      #letter .section-title {
+        color: var(--sun);
+      }
+      #letter .section-divider {
+        background: linear-gradient(90deg, var(--sun), transparent);
+      }
+
+      .letter-paper {
+        background: rgba(253, 248, 238, 0.06);
+        border: 1px solid rgba(245, 200, 66, 0.15);
+        border-radius: 1.25rem;
+        padding: 2.5rem;
+      }
+      .letter-salutation {
+        font-family: "Dancing Script", cursive;
+        font-size: 1.7rem;
+        color: var(--sun);
+        margin-bottom: 1.5rem;
+      }
+      .letter-body {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.05rem;
+        line-height: 2;
+        color: rgba(253, 248, 238, 0.88);
+        white-space: pre-line;
+      }
+      .letter-sign {
+        margin-top: 2.5rem;
+        font-family: "Dancing Script", cursive;
+        font-size: 1.4rem;
+        color: var(--sun);
+        text-align: right;
+      }
+
+      /* ─── FOOTER ─── */
+      footer {
+        text-align: center;
+        padding: 3rem 1rem;
+        background: var(--coffee);
+        color: rgba(255, 243, 196, 0.4);
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+      }
+      footer .footer-heart {
+        font-size: 2rem;
+        display: block;
+        margin-bottom: 0.75rem;
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        15% {
+          transform: scale(1.2);
+        }
+        30% {
+          transform: scale(1);
+        }
+        45% {
+          transform: scale(1.15);
+        }
+      }
+
+      /* ─── SCROLL FADE IN ─── */
+      .fade-section {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .fade-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ─── MODAL (for media) ─── */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(26, 13, 2, 0.9);
+        z-index: 500;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal-box {
+        background: var(--cream);
+        border-radius: 1.5rem;
+        padding: 2rem;
+        max-width: 500px;
+        width: 100%;
+        text-align: center;
+        position: relative;
+      }
+      .modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--soft);
+      }
+      .modal-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.5rem;
+        color: var(--coffee);
+        margin-bottom: 0.75rem;
+      }
+      .modal-text {
+        font-size: 0.9rem;
+        color: var(--soft);
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LOADER -->
+    <div id="loader">
+      <span class="loader-flower">🌻</span>
+      <p class="loader-text">Opening something made just for you…</p>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="petals-bg" id="petalsBg"></div>
+      <div class="hero-content">
+        <span class="hero-sunflower">🌻</span>
+        <h1 class="hero-title">Yesha</h1>
+        <p class="hero-subtitle">a little corner of the internet, only yours</p>
+        <p class="hero-desc">
+          ☕ made with love &nbsp;·&nbsp; open whenever you need it
+        </p>
+        <div
+          class="scroll-arrow"
+          onclick="
+            document.querySelector('nav').scrollIntoView({ behavior: 'smooth' })
+          "
+        >
+          ↓
+        </div>
+      </div>
+    </section>
+
+    <!-- NAV -->
+    <nav>
+      <div class="nav-inner">
+        <span class="nav-logo">🌻 For Yesha</span>
+        <div class="nav-links">
+          <a href="#photos">Photos</a>
+          <a href="#poems">Poems</a>
+          <a href="#voice">Voice</a>
+          <a href="#playlist">Songs</a>
+          <a href="#letter">Letter</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- SECTION 1: PHOTOS & VIDEOS -->
+    <section id="photos" class="fade-section">
+      <p class="section-tag">Chapter 1</p>
+      <h2 class="section-title">Us, in moments 📸</h2>
+      <div class="section-divider"></div>
+
+      <div class="media-grid">
+        <!-- ╔══════════════════════════════════════════╗ -->
+        <!-- ║  PHOTO 1 — just change the filename below ║ -->
+        <!-- ╚══════════════════════════════════════════╝ -->
+        <div class="media-card photo-card" onclick="openLightbox(this)">
+          <img
+            src="photo1.jpg"
+            alt="Our first memory"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+          <div class="card-caption">Our first memory</div>
+          <div class="overlay-play">👁</div>
+        </div>
+
+        <!-- ╔══════════════════════════════════════════╗ -->
+        <!-- ║  PHOTO 2 — just change the filename below ║ -->
+        <!-- ╚══════════════════════════════════════════╝ -->
+        <div class="media-card photo-card" onclick="openLightbox(this)">
+          <img
+            src="photo2.jpg"
+            alt="Coffee date"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+          <div class="card-caption">Coffee date ☕</div>
+          <div class="overlay-play">👁</div>
+        </div>
+
+        <!-- ╔══════════════════════════════════════════╗ -->
+        <!-- ║  PHOTO 3 — just change the filename below ║ -->
+        <!-- ╚══════════════════════════════════════════╝ -->
+        <div class="media-card photo-card" onclick="openLightbox(this)">
+          <img
+            src="photo3.jpg"
+            alt="Laughing together"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+          <div class="card-caption">making weird faces together</div>
+          <div class="overlay-play">👁</div>
+        </div>
+
+        <!-- ╔══════════════════════════════════════════╗ -->
+        <!-- ║  PHOTO 4 — just change the filename below ║ -->
+        <!-- ╚══════════════════════════════════════════╝ -->
+        <div class="media-card photo-card" onclick="openLightbox(this)">
+          <img
+            src="photo4.jpg"
+            alt="A golden evening"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+          <div class="card-caption">A golden evening 🌅</div>
+          <div class="overlay-play">👁</div>
+        </div>
+
+        <!-- ╔══════════════════════════════════════════╗ -->
+        <!-- ║  PHOTO 5 — just change the filename below ║ -->
+        <!-- ╚══════════════════════════════════════════╝ -->
+        <div class="media-card photo-card" onclick="openLightbox(this)">
+          <img
+            src="photo5.jpg"
+            alt="Our pasta date"
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          />
+          <div class="card-caption">Our sunset date</div>
+          <div class="overlay-play">👁</div>
+        </div>
+
+        <!-- ╔══════════════════════════════════════════╗ -->
+        <!-- ║  VIDEO 1 — just change the filename below ║ -->
+        <!-- ╚══════════════════════════════════════════╝ -->
+        <div class="media-card video-card">
+          <video
+            src="video1.mp4"
+            controls
+            playsinline
+            style="width: 100%; height: 100%; object-fit: cover; display: block"
+          ></video>
+          <div class="card-caption">That one video 🎬</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: POEMS & SHAYARIS -->
+    <section id="poems" class="fade-section">
+      <p class="section-tag">Chapter 2</p>
+      <h2 class="section-title">Words I wrote for you 🌸</h2>
+      <div class="section-divider"></div>
+
+      <div class="poem-grid">
+        <!-- HINDI SHAYARI 2 -->
+        <div class="poem-card" data-lang="Hindi">
+          <span class="poem-emoji">☕</span>
+          <h3 class="poem-title">कॉफ़ी और तुम</h3>
+          <p class="poem-body">
+            कॉफ़ी पीते हुए सोचता हूँ तुम्हें, हर कप में तुम्हारी हँसी मिली है।
+            कड़वाहट कम हो जाती है यहाँ, जब तुम्हारी याद साथ घुली है। पहली घूँट
+            में तुम्हारी आँखें, दूसरी में वो मीठी बात। तीसरी घूँट पर एहसास होता
+            है तुम ही हो मेरी हर सुबह, हर रात।
+          </p>
+          <p class="poem-sign">— तुम्हारा P✍</p>
+        </div>
+
+        <div class="poem-card" data-lang="English">
+          <span class="poem-emoji">🌸</span>
+          <h3 class="poem-title">Sunflower</h3>
+          <p class="poem-body">
+            You are my sunflower soft, bright, and true, always finding the
+            light, the way I found you. And even on days when the sky turns
+            grey, you bloom in my heart and light up my way.
+          </p>
+          <p class="poem-sign">— yours, always ✍</p>
+        </div>
+
+        <!-- ENGLISH POEM -->
+        <div class="poem-card" data-lang="English">
+          <span class="poem-emoji">🌸</span>
+          <h3 class="poem-title">Miss Me? Good.</h3>
+          <p class="poem-body">
+            You are my coffee in the morning, my Red Bull on tired days, my
+            pasta on hungry nights, my favourite song on repeat. And if today
+            feels heavy, just know I'm a text away, a call away, always in your
+            corner always.
+          </p>
+          <p class="poem-sign">— yours, always ✍</p>
+        </div>
+
+        <!-- PLAYFUL HINDI -->
+        <div class="poem-card" data-lang="Playful">
+          <span class="poem-emoji">⚡</span>
+          <h3 class="poem-title">Red Bull Wali</h3>
+          <p class="poem-body">
+            Red Bull पीती है तू, wings तो हैं तेरे पास। पर तू जब मुस्कुराती है
+            उड़ने लगता है आसमान ख़ास। Energy drink की ज़रूरत क्या, जब तुम्हारी
+            एक नज़र मिले। दिल को जो रोज़ charge करे वो बस तुम हो, yesha मेरी।
+          </p>
+          <p class="poem-sign">— तुम्हारा fanboy ✍</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: VOICE NOTES -->
+    <section id="voice" class="fade-section">
+      <p class="section-tag">Chapter 3</p>
+      <h2 class="section-title">My voice, for every mood 🎙</h2>
+      <div class="section-divider"></div>
+
+      <div class="voice-grid">
+        <div class="voice-card">
+          <div class="voice-icon">🌅</div>
+          <div class="voice-info">
+            <p class="voice-title">Good Morning, Yesha</p>
+            <p class="voice-mood">For when you wake up and I'm not there</p>
+            <!-- ▼ Change filename below to match your audio file ▼ -->
+            <audio
+              src="voice-goodmorning.mp4
+              "
+              controls
+              style="width: 100%; margin-top: 0.5rem; border-radius: 8px"
+            ></audio>
+          </div>
+        </div>
+
+        <div class="voice-card">
+          <div class="voice-icon">💙</div>
+          <div class="voice-info">
+            <p class="voice-title">When You're Having a Bad Day</p>
+            <p class="voice-mood">Bas sun lo — sab theek ho jayega</p>
+            <!-- ▼ Change filename below to match your audio file ▼ -->
+            <audio
+              src="voice-badday.mp4"
+              controls
+              style="width: 100%; margin-top: 0.5rem; border-radius: 8px"
+            ></audio>
+          </div>
+        </div>
+
+        <div class="voice-card">
+          <div class="voice-icon">🌙</div>
+          <div class="voice-info">
+            <p class="voice-title">I am sorry, My Sunflower</p>
+            <p class="voice-mood">For the nights we have fought</p>
+            <!-- ▼ Change filename below to match your audio file ▼ -->
+            <audio
+              src="voice-goodnight.mp4"
+              controls
+              style="width: 100%; margin-top: 0.5rem; border-radius: 8px"
+            ></audio>
+          </div>
+        </div>
+
+        <div class="voice-card">
+          <div class="voice-icon">❤️</div>
+          <div class="voice-info">
+            <p class="voice-title">I Miss You Too</p>
+            <p class="voice-mood">For when you really, really miss me</p>
+            <!-- ▼ Change filename below to match your audio file ▼ -->
+            <audio
+              src="voice-missyou.mp4"
+              controls
+              style="width: 100%; margin-top: 0.5rem; border-radius: 8px"
+            ></audio>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PLAYLIST -->
+    <section id="playlist" class="fade-section">
+      <p class="section-tag">Chapter 4</p>
+      <h2 class="section-title">Songs that are you 🎵</h2>
+      <div class="section-divider"></div>
+
+      <p class="playlist-intro">
+        Every song on this list — I hear it and I think of you. Some are warm,
+        some are ache, some are just joy. All of them are yours.
+      </p>
+
+      <div class="song-list">
+        <div class="song-item">
+          <span class="song-num">01</span>
+          <span class="song-emoji">🌻</span>
+          <div class="song-info">
+            <p class="song-name">Sunflower</p>
+            <p class="song-artist">Post Malone & Swae Lee</p>
+          </div>
+          <p class="song-why">It's literally you</p>
+        </div>
+        <div class="song-item">
+          <span class="song-num">02</span>
+          <span class="song-emoji">🌙</span>
+          <div class="song-info">
+            <p class="song-name">Tere Bina</p>
+            <p class="song-artist">A.R. Rahman</p>
+          </div>
+          <p class="song-why">Every evening without you</p>
+        </div>
+        <div class="song-item">
+          <span class="song-num">03</span>
+          <span class="song-emoji">💛</span>
+          <div class="song-info">
+            <p class="song-name">Yellow</p>
+            <p class="song-artist">Coldplay</p>
+          </div>
+          <p class="song-why">You are my yellow 💛</p>
+        </div>
+        <div class="song-item">
+          <span class="song-num">04</span>
+          <span class="song-emoji">🫀</span>
+          <div class="song-info">
+            <p class="song-name">Raabta</p>
+            <p class="song-artist">Arijit Singh</p>
+          </div>
+          <p class="song-why">Our connection</p>
+        </div>
+        <div class="song-item">
+          <span class="song-num">05</span>
+          <span class="song-emoji">✨</span>
+          <div class="song-info">
+            <p class="song-name">bairan</p>
+            <p class="song-artist">Banjaare</p>
+          </div>
+          <p class="song-why">When I miss you most</p>
+        </div>
+        <div class="song-item">
+          <span class="song-num">06</span>
+          <span class="song-emoji">☕</span>
+          <div class="song-info">
+            <p class="song-name">Tum hi ho</p>
+            <p class="song-artist">Arijit Singh</p>
+          </div>
+          <p class="song-why">Tera hi chehra</p>
+        </div>
+        <div class="song-item">
+          <span class="song-num">07</span>
+          <span class="song-emoji">🌸</span>
+          <div class="song-info">
+            <p class="song-name">kesariya</p>
+            <p class="song-artist">Pritam</p>
+          </div>
+          <p class="song-why">How I felt first time</p>
+        </div>
+        <div class="song-item">
+          <span class="song-num">08</span>
+          <span class="song-emoji">🎸</span>
+          <div class="song-info">
+            <p class="song-name">Teri Baaton Mein Aisa</p>
+            <p class="song-artist">Stebin Ben</p>
+          </div>
+          <p class="song-why">Your voice = magic</p>
+        </div>
+      </div>
+
+      <div class="spotify-embed">
+        <iframe
+          data-testid="embed-iframe"
+          style="border-radius: 1.25rem"
+          src="https://open.spotify.com/embed/playlist/3W37cmUTje2T694B494SKn?utm_source=generator"
+          width="100%"
+          height="152"
+          frameborder="0"
+          allowfullscreen=""
+          allow="
+            autoplay;
+            clipboard-write;
+            encrypted-media;
+            fullscreen;
+            picture-in-picture;
+          "
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SECTION 5: THE LETTER -->
+    <section id="letter" class="fade-section">
+      <p class="section-tag">Chapter 5 · The Last One</p>
+      <h2 class="section-title">A letter. Just for you. 💌</h2>
+      <div class="section-divider"></div>
+
+      <div class="letter-paper">
+        <p class="letter-salutation">Dear Yesha,</p>
+        <p class="letter-body">
+          Happy birthday my princess, my little barbie doll. If you're reading
+          this, it means you missed me a little ,and you know what? I missed you
+          a lot too. But honestly? That makes me smile more than you know. I
+          made this for you not because I had to, or because some occasion asked
+          for it. I made this because you deserve a place on the internet that's
+          entirely yours. A place that says: someone out there thinks about you
+          a lot. You're the kind of person who makes ordinary moments feel like
+          something worth keeping. The way you light up around sunflowers. The
+          way you hold a coffee cup like it's a small treasure. The way you talk
+          about your work and research like it's a life philosophy (and
+          honestly, it might be) . I notice all of it. I notice you. On the days
+          when the world feels too loud or too heavy, I want you to come back
+          here. Listen to my voice, read something that makes you feel less
+          alone, scroll through moments that prove we've been happy and will be
+          again. You are my sunflower, Yesha. You turn toward the light even
+          when it's hard. You bloom even when no one's watching. And I am,
+          without any doubt, your biggest fan. See this whenever you need me.
+          I'm always here. Tumhara — always and forever.
+        </p>
+        <p class="letter-sign">— with all my love 🌻 - your P</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="footer-heart">🌻</span>
+      Made with love · Only for Yesha · Always accessible
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox">
+      <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+
+    <script>
+      // LOADER
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loader").classList.add("hidden");
+        }, 2200);
+      });
+
+      // FLOATING PETALS
+      const bg = document.getElementById("petalsBg");
+      const emojis = ["🌻", "🌸", "🌼", "✨", "💛", "☀️"];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement("span");
+        el.className = "petal-float";
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = 8 + Math.random() * 12 + "s";
+        el.style.animationDelay = Math.random() * 10 + "s";
+        el.style.fontSize = 1.2 + Math.random() * 1.5 + "rem";
+        bg.appendChild(el);
+      }
+
+      // SCROLL FADE IN
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".fade-section")
+        .forEach((el) => observer.observe(el));
+
+      // LIGHTBOX — opens on photo click
+      function openLightbox(card) {
+        const img = card.querySelector("img");
+        if (!img) return;
+        document.getElementById("lightbox-img").src = img.src;
+        document.getElementById("lightbox").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document
+        .getElementById("lightbox")
+        .addEventListener("click", function (e) {
+          if (
+            e.target === this ||
+            e.target === document.getElementById("lightbox-img")
+          )
+            closeLightbox();
+        });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+    </script>
+  </body>
+</html>
